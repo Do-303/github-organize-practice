@@ -2,7 +2,7 @@
 
 이 레포의 **전체 디자인 시스템** 문서예요. 디자인 문서는 이 파일 하나이고, 이슈별 화면 설계는 각 이슈 폴더의 `ui-design.md`에 써요.
 
-- 토큰 값은 `src/styles/globals.css`에 있고, 여기에는 의미와 쓰는 규칙을 적어요.
+- 토큰 값은 `src/app/globals.css`에 있고, 여기에는 의미와 쓰는 규칙을 적어요.
 - 토큰을 바꾸면 이 문서와 `globals.css`를 같은 PR에서 함께 고쳐요.
 - 컴포넌트 모양은 Storybook(`npm run storybook`)에서 확인해요.
 

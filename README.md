@@ -3,65 +3,41 @@
 4명이 2주 동안 **이슈 → 브랜치 → PR → 리뷰 → 머지** 흐름을 연습하는 레포예요.
 앱은 Next.js(App Router) + React + Storybook + shadcn/ui로 만들어요.
 
-> 이 레포의 README는 이 파일 하나뿐이에요. 문서 목록은 [docs/INDEX.md](docs/INDEX.md), 참고 자료 목록은 [references/SOURCES.md](references/SOURCES.md)에 있어요.
-
 ## 시작하기
 
 Node.js 22 이상이 필요해요.
 
 ```bash
 npm install
-npm run dev          # http://localhost:3000
-npm run storybook    # http://localhost:6006
+npm run dev          # 앱: http://localhost:3000
+npm run storybook    # 컴포넌트 미리보기: http://localhost:6006
 ```
 
-| 명령 | 하는 일 |
-| --- | --- |
-| `npm run lint` | ESLint 검사 |
-| `npm run typecheck` | 타입 검사 |
-| `npm test` | 단위 테스트 (`tests/unit`) |
-| `npm run build` | 프로덕션 빌드 |
-| `npm run test:stories` | 스토리를 브라우저에서 렌더링해 확인 (로컬, 처음 한 번 `npx playwright install chromium` 필요) |
-
-PR을 올리면 CI가 린트, 타입 검사, 단위 테스트, 빌드를 돌려요.
+PR을 올리면 CI가 린트, 타입 검사, 테스트, 빌드를 자동으로 돌려요. 올리기 전에 직접 확인하려면 `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`를 실행해요.
 
 ## 폴더 구조
 
 ```text
 .
-├── README.md            # 레포 소개와 협업 규칙 (유일한 README)
-├── AGENTS.md            # AI 코딩 도구가 지킬 규칙
-├── DESIGN.md            # 전체 디자인 시스템 (색, 글꼴, 간격, 컴포넌트 규칙)
+├── README.md        # 레포 소개와 협업 규칙
+├── AGENTS.md        # AI 코딩 도구가 지킬 규칙
+├── DESIGN.md        # 디자인 규칙 (색, 글꼴, 간격)
 ├── src/
-│   ├── app/             # 페이지와 라우팅 (Next.js App Router)
+│   ├── app/         # 페이지, 레이아웃, globals.css
 │   ├── components/
-│   │   ├── ui/          # shadcn/ui로 추가한 기본 부품 (npx shadcn add ...)
-│   │   ├── common/      # 우리가 만든, 여러 화면에서 같이 쓰는 컴포넌트
-│   │   └── features/    # 특정 기능 하나에서만 쓰는 컴포넌트 (기능별 폴더)
-│   ├── hooks/           # 커스텀 React 훅 (useXxx.ts)
-│   ├── lib/             # 순수 함수, API 호출 같은 유틸
-│   ├── styles/          # globals.css (디자인 토큰 값)
-│   └── types/           # 공통 TypeScript 타입
-├── .storybook/          # Storybook 설정 (스토리 파일은 컴포넌트 옆에 *.stories.tsx)
-├── tests/
-│   ├── unit/            # 단위 테스트 (Vitest)
-│   ├── e2e/             # 사용자 흐름 테스트 (나중에 추가)
-│   └── visual/          # 화면 스크린샷 비교 테스트 (나중에 추가)
+│   │   ├── ui/        # shadcn/ui 기본 부품 (버튼, 입력칸 등)
+│   │   └── features/  # 기능별 컴포넌트 (기능마다 폴더 하나)
+│   └── lib/         # 유틸 함수
+├── tests/           # 테스트 코드
 ├── docs/
-│   ├── INDEX.md         # 문서 목차
-│   ├── issues/          # 이슈별 작업 문서 (<이슈번호>-<슬러그>/)
-│   ├── adr/             # 기술 결정 기록 (Architecture Decision Record)
-│   ├── dev-log/         # 날짜별 개발 일지
-│   └── qa-checklists/   # 사람이 손으로 확인하는 QA 체크리스트
+│   ├── issues/      # 이슈별 작업 문서 (_template 복사해서 사용)
+│   └── qa-checklist.md  # 손으로 확인할 목록
 ├── references/
-│   ├── SOURCES.md       # 참고 자료 목록과 출처
-│   ├── articles/        # 참고 글 요약
-│   ├── screenshots/     # 참고 화면 캡처
-│   └── code-snippets/   # 참고용 외부 코드 조각 (앱에서 import 하지 않아요)
-└── .github/
-    ├── workflows/ci.yml
-    └── PULL_REQUEST_TEMPLATE.md
+│   └── SOURCES.md   # 참고 자료 링크 모음
+└── .github/         # CI, PR 양식
 ```
+
+컴포넌트의 Storybook 스토리는 컴포넌트 바로 옆에 `<이름>.stories.tsx`로 둬요. 다른 폴더가 필요해지면 그때 만들어요.
 
 ## 팀 협업 규칙 (4명, 2주)
 
@@ -91,5 +67,5 @@ PR을 올리면 CI가 린트, 타입 검사, 단위 테스트, 빌드를 돌려�
 | --- | --- |
 | 1주차 초 | 역할 나누기, 이슈 만들기, `DESIGN.md` 기본 토큰 정하기 |
 | 1주차 | 이슈별 문서 작성, 공통 컴포넌트와 스토리 만들기 |
-| 2주차 | 기능 화면 개발, 서로 리뷰, QA 체크리스트 확인 |
-| 2주차 끝 | 회고를 `docs/dev-log/`에 남기기 |
+| 2주차 | 기능 화면 개발, 서로 리뷰, `docs/qa-checklist.md` 확인 |
+| 2주차 끝 | 회고하기 |

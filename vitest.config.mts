@@ -6,7 +6,7 @@ import { storybookTest } from "@storybook/addon-vitest/vitest-plugin";
 import { playwright } from "@vitest/browser-playwright";
 
 // 테스트 프로젝트는 두 개예요.
-// - unit: tests/unit 의 단위 테스트 (npm test, CI에서 실행)
+// - unit: tests/ 의 단위 테스트 (npm test, CI에서 실행)
 // - storybook: 스토리를 브라우저에서 렌더링해 확인 (npm run test:stories, 로컬 전용)
 export default defineConfig({
   resolve: {
@@ -20,7 +20,7 @@ export default defineConfig({
         test: {
           name: "unit",
           environment: "jsdom",
-          include: ["tests/unit/**/*.test.{ts,tsx}"],
+          include: ["tests/**/*.test.{ts,tsx}"],
         },
       },
       {
